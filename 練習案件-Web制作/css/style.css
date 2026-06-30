@@ -1,0 +1,538 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   リセット & 全体設定
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Times New Roman", "Yu Mincho", "游明朝", "Hiragino Mincho ProN", serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #333333;
+  background-color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+  color: #005caf;
+  transition: opacity 0.3s;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   レイアウト構造（スクリーンショット準拠）
+   ========================================================================== */
+#wrapper {
+  position: relative;
+  overflow: visible;
+  height: auto;
+  width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   ヘッダー（#header / .header_bg）
+   ========================================================================== */
+#header {
+  width: 100%;
+  background-color: #ebebeb;
+}
+
+.header_bg {
+  width: 100%;
+  position: relative;
+}
+
+/* ヘッダー上部：ロゴと問い合わせ */
+#header_content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clr::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.logo h1 a {
+  display: block;
+}
+
+.logo h1 a img {
+  height: 100px;
+  width: auto;
+  display: block;
+}
+
+.header_content_right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 20px;
+}
+
+.header-badge {
+  height: 100px;
+  width: auto;
+}
+
+.btn-contact-header {
+  background-color: #005caf; /* 爽やかなブルー */
+  color: #ffffff;
+  padding: 12px 35px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* ナビゲーションバー（#nav） */
+#nav {
+  width: 100%;
+  background-color: #0f2547; /* クールな濃紺 */
+}
+
+#nav ul {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  list-style: none;
+}
+
+#nav ul li {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#nav ul li:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#nav ul li a {
+  display: block;
+  padding: 16px 0;
+  color: #ffffff;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+#nav ul li a:hover,
+#nav ul li a.active {
+  background-color: #005caf;
+}
+
+/* ==========================================================================
+   パンくずリスト
+   ========================================================================== */
+.breadcrumb {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  font-size: 12px;
+  color: #666666;
+}
+
+.breadcrumb a {
+  color: #666666;
+}
+
+/* ==========================================================================
+   メインコンテンツエリア（#main）
+   ========================================================================== */
+#main {
+  width: 100%;
+  padding-bottom: 80px;
+}
+
+/* 各ページの共通タイトルスタイル */
+.page-title-area {
+  text-align: center;
+  margin: 40px 0 10px;
+}
+
+.page-title {
+  font-size: 32px;
+  color: #333333;
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+
+.page-title-sub {
+  font-size: 15px;
+  color: #777777;
+  font-family: "Times New Roman", serif;
+}
+
+.title-divider {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+
+.title-divider hr {
+  border: none;
+  border-top: 1px solid #333333;
+}
+
+/* 章タイトル */
+.section-title-sub {
+  font-size: 24px;
+  color: #333333;
+  font-weight: normal;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #999999;
+  margin-bottom: 30px;
+}
+
+/* 強調青文字 */
+.highlight-text {
+  color: #005caf;
+  font-size: 24px;
+  line-height: 1.6;
+  margin: 35px 0;
+  font-weight: normal;
+}
+
+/* トップページ用のメインビジュアル */
+.main-visual {
+  width: 100%;
+  height: 400px;
+  background-color: #e6f2ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* トップページ用お知らせ一覧 */
+.news-list {
+  border-top: 1px solid #e5e5e5;
+  margin-bottom: 40px;
+}
+
+.news-item {
+  display: flex;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 15px 10px;
+}
+
+.news-date {
+  width: 140px;
+  color: #888888;
+}
+
+/* 2カラムレイアウト（会社紹介用など） */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* 会社概要などのテーブル */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.info-table th, .info-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.info-table th {
+  background-color: #f9f9f9;
+  width: 25%;
+  color: #0f2547;
+  font-weight: bold;
+}
+
+/* お問い合わせフォーム */
+.contact-form {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #0f2547;
+}
+
+.required {
+  color: #e53e3e;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.btn-submit {
+  background-color: #0f2547;
+  color: #ffffff;
+  border: none;
+  padding: 15px 60px;
+  font-size: 16px;
+  cursor: pointer;
+  display: block;
+  margin: 40px auto 0;
+  transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #005caf;
+}
+
+/* ==========================================================================
+   フッター（#footer）
+   ========================================================================== */
+#footer {
+  width: 100%;
+  background-color: #0f2547;
+  border-top: 4px solid #005caf;
+}
+
+/* PAGE TOPボタン帯 */
+.pagetop-band {
+  width: 100%;
+  padding: 12px 20px;
+  text-align: right;
+}
+
+.pagetop-btn {
+  display: inline-block;
+  border: 2px solid #7ab3e0;
+  color: #7ab3e0;
+  padding: 8px 22px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-right: 3cm;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.pagetop-btn:hover {
+  background-color: #005caf;
+  border-color: #005caf;
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* フッターナビゲーション帯 */
+.footer-nav {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-nav ul {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  list-style: none;
+}
+
+.footer-nav ul li {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-nav ul li:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-nav ul li a {
+  display: block;
+  padding: 14px 4px;
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.footer-nav ul li a:hover {
+  background-color: #005caf;
+  opacity: 1;
+}
+
+/* フッター会社情報エリア */
+.footer-info {
+  padding: 40px 0 30px;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 30px;
+}
+
+.footer-company {
+  font-size: 24px;
+  color: #ffffff;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.footer-address {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.9;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-tel-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+}
+
+.footer-tel a {
+  font-size: 28px;
+  color: #ffffff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transition: opacity 0.3s;
+}
+
+.footer-tel a:hover {
+  opacity: 0.8;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+}
+
+.copyright {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==========================================================================
+   スマートフォン対応（レスポンシブ）
+   ========================================================================== */
+@media (max-width: 768px) {
+  #header_content {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  #nav ul {
+    flex-wrap: wrap;
+  }
+
+  #nav ul li {
+    flex: none;
+    width: 50%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  #nav ul li:first-child {
+    border-left: none;
+  }
+
+  .main-visual {
+    height: 250px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .info-table th, .info-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .info-table th {
+    border-bottom: none;
+    padding-bottom: 5px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .section-title-sub {
+    font-size: 20px;
+  }
+
+  .highlight-text {
+    font-size: 18px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+  }
+
+  .footer-right {
+    text-align: center;
+  }
+
+  .footer-nav ul {
+    flex-wrap: wrap;
+  }
+
+  .footer-nav ul li {
+    flex: none;
+    width: 50%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer-nav ul li:first-child {
+    border-left: none;
+  }
+}

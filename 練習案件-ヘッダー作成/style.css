@@ -1,0 +1,1664 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+    color: #111;
+    background-color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================================================================
+   スクショ再現：ヘッダーデザイン
+   ========================================================================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background-color: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.header-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ロゴエリア（2つのロゴを横並び＆縦線区切り） */
+.header-logos {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ==========================================================================
+   ロゴマーク（画像版）
+   ========================================================================== */
+.logo-main-img {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo-main-img img {
+    height: 97.5px;
+    width: auto;
+    display: block;
+}
+
+.logo-sub-area {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid #ccc;
+    padding-left: 15px;
+}
+
+.magma-img {
+    height: 80px;
+    width: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   ナビゲーションメニュー（文字の跳ね上げ ＆ 右向き▶の実装）
+   ========================================================================== */
+.header-nav {
+    margin-left: auto;
+    margin-right: 40px;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    padding: 15px 15px;      /* 矢印が入るスペースを上下に確保 */
+    position: relative;
+    display: flex;
+    flex-direction: column;  /* 文字と矢印を縦並びにする */
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+/* リンク内の文字（span）の初期設定 */
+.nav-link span {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    transform: translateY(0);
+}
+
+/* 【新機能】文字の下に待機する「右向きの▶」 */
+.nav-link::after {
+    content: "▶";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #333;
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.3s ease,
+                bottom 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================================================
+   カーソルを合わせたとき（ホバー時）の連動アニメーション
+   ========================================================================== */
+
+/* 1. 文字を上に押し上げる */
+.nav-link:hover span {
+    transform: translateY(-8px);
+}
+
+/* 2. 空いたスペースに右向き▶をせり上がらせる */
+.nav-link:hover::after {
+    opacity: 1;
+    bottom: 12px;
+}
+
+/* ==========================================================================
+   丸い黒背景のハンバーガーボタン（×変形アニメーション対応）
+   ========================================================================== */
+.menu-toggle {
+    width: 50px;
+    height: 50px;
+    background-color: #222;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1100;
+    position: relative;
+}
+
+.menu-toggle .bar {
+    width: 22px;
+    height: 2px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* ボタンがアクティブ（メニューが開いている時）の「×」マーク変形 */
+.menu-toggle.active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   トップページ：メインビジュアル・スライド枠
+   ========================================================================== */
+.main-visual {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    overflow: hidden;
+}
+
+/* 動画の配置 */
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85); /* 動画の上に白を被せて背景にする */
+    z-index: 2;
+}
+
+/* 鹿児島県マップ背景 */
+.kagoshima-bg-map {
+    position: absolute;
+    top: 25px;
+    left: 110px;
+    width: 320px;
+    opacity: 0.5;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.kagoshima-bg-map img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: scaleY(-1);
+}
+
+/* スライダーとテキストのコンテナ */
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.intro-text {
+    width: 960px;
+    margin: 0 auto;
+}
+
+.intro-text h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 0;
+    letter-spacing: 0.02em;
+    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+}
+
+.intro-text .line1 {
+    display: block;
+    text-align: left;
+}
+
+.intro-text .line2 {
+    display: block;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 2.2rem;
+}
+
+.intro-text .highlight {
+    color: #f59e0b;
+    font-weight: 900;
+}
+
+
+/* ==========================================================================
+   スライダーの立体デザイン ＆ 矢印の反転設定
+   ========================================================================== */
+.screen-slider {
+    background-color: #333;
+    border: 12px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.screen-top-bar {
+    height: 20px;
+    position: relative;
+}
+.light-left, .light-right {
+    position: absolute;
+    top: -5px;
+    width: 30px;
+    height: 10px;
+    background-color: #222;
+    border-radius: 3px;
+}
+.light-left { left: 15%; }
+.light-right { right: 15%; }
+
+.slide-wrapper {
+    position: relative;
+    background-color: #fff;
+    width: 864px;
+    height: 432px;
+    overflow: hidden;
+}
+
+.slide-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    z-index: 1;
+}
+
+.slide-item.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.slide-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 画像全体が枠内に収まるよう表示 */
+    background-color: #fff;
+}
+
+/* 左右の矢印ボタン（共通スタイル） */
+.slide-arrow {
+    position: absolute;
+    top: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: none;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+}
+
+.slide-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* 【重要】左の「▶」ボタンを左向きに変形させる設定 */
+.prev-arrow {
+    left: 10px;
+    transform: translateY(-50%) scaleX(-1);
+}
+
+/* 右の「▶」ボタンの設定 */
+.next-arrow {
+    right: 10px;
+    transform: translateY(-50%);
+}
+
+.irast-area {
+    width: 100%;
+    background-color: #f5f2ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0 0;
+}
+
+.irast-inner {
+    position: relative;
+    display: inline-block;
+}
+
+.about-btn {
+    position: absolute;
+    top: 108px;
+    left: 32px;
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 28px;
+    border-radius: 50px;
+    background-color: transparent;
+    transition: background-color 0.2s, color 0.2s;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.about-btn:hover {
+    background-color: #111;
+    color: #fff;
+}
+
+.irast-area img {
+    width: auto;
+    height: 346px;
+    display: block;
+}
+
+/* ==========================================================================
+   追加・修正：クリックで出現する大メニューのスタイル
+   ========================================================================== */
+
+/* 大メニューの初期状態（隠れた状態） */
+.full-page-menu {
+    position: fixed;
+    top: 110px; /* ヘッダーのすぐ下から配置 */
+    left: 0;
+    width: 100%;
+    height: 0; /* 最初は高さを0にして隠す */
+    background-color: #fff;
+    z-index: 999;
+    overflow: hidden;
+    transition: height 0.4s ease-in-out; /* スッと下りてくるアニメーション */
+    border-bottom: 0 solid #e0e0e0;
+}
+
+/* メニューが開いたときの状態 */
+.full-page-menu.open {
+    height: 400px; /* メニューの縦幅（コンテンツの量に合わせて調整） */
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* 4列に並べるためのコンテナ */
+.menu-columns-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* 各列のスタイル */
+.menu-column {
+    width: 23%;
+}
+
+.menu-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 太字メニュー（● ホーム など） */
+.main-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    display: block;
+    transition: color 0.2s;
+}
+
+/* 子メニュー（▶ イベント一覧 など） */
+.sub-item {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    display: block;
+    padding-left: 15px; /* 少し右にずらす */
+    transition: color 0.2s;
+}
+
+/* ホバー時の色変更 */
+.main-item:hover, .sub-item:hover {
+    color: #ff3b30;
+}
+
+/* ==========================================================================
+   イベントセクション
+   ========================================================================== */
+
+/* 全体のコンテナ設定 */
+.event-section {
+  width: 100%;
+  max-width: 1072px;
+  margin: 60px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+/* セクションタイトル（イベント / EVENT） */
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  letter-spacing: 0.05em;
+}
+.section-title span {
+  display: block;
+  font-size: 0.9rem;
+  color: #999;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* リンクカード全体の装飾 */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.event-card {
+  text-decoration: none;
+  color: #333;
+  display: block;
+}
+
+/* 内側のレイアウト枠（角丸・グレーの細線） */
+.card-inner {
+  display: flex;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  gap: 24px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* マウスホバー時のエフェクト */
+.event-card:hover .card-inner {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* 左側：画像と「受付中」のエリア */
+.image-area {
+  position: relative;
+  flex: 0 0 60%;
+  max-width: 60%;
+  height: 220px;
+}
+.image-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #f7f7f7;
+  display: block;
+  border-radius: 4px;
+}
+
+/* 「受付中」ラベル（左上に飛び出る黄色い枠） */
+.label-status {
+  position: absolute;
+  top: -34px;
+  left: 10px;
+  background: #f2d101;
+  color: #212121;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 4px 16px;
+  border-radius: 4px 4px 0 0;
+  border: 1px solid #e0e0e0;
+  border-bottom: none;
+}
+
+/* 右側：文章エリア */
+.info-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.event-date {
+  font-size: 0.8rem;
+  color: #999;
+  margin-bottom: 6px;
+}
+
+.event-title {
+  font-size: 0.95rem;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* カテゴリタグ */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  background: #999;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.tag-engineer {
+  background: #3588c7;
+}
+
+/* スマホ用レスポンシブ */
+@media (max-width: 768px) {
+  .card-inner {
+    flex-direction: column;
+    padding: 16px;
+    padding-top: 36px;
+  }
+  .image-area {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+  .label-status {
+    top: -26px;
+  }
+  .event-title {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   お知らせ・ブログセクション
+   ========================================================================== */
+
+/* 全体のセクション設定 */
+.news-section {
+  width: 100%;
+  max-width: 1072px;
+  margin: 60px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+/* グレーの大きな背景枠 */
+.news-container {
+  background-color: #f2f2f2;
+  border-radius: 40px;
+  padding: 60px 40px;
+  display: flex;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+/* 左側エリア（タイトルとボタン） */
+.news-left {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+.news-heading {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #212121;
+  line-height: 1.3;
+}
+.news-heading span {
+  display: block;
+  font-size: 0.85rem;
+  color: #a0a0a0;
+  font-style: italic;
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+/* 「一覧はこちら」の白丸ボタン */
+.btn-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background-color 0.2s;
+}
+.btn-more:hover {
+  background-color: #f9f9f9;
+}
+.btn-more span {
+  font-size: 0.7rem;
+  color: #666;
+}
+
+/* 右側エリア（カードリスト） */
+.news-right {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+}
+
+/* 記事カードの設定 */
+.news-card {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+/* カード画像エリア */
+.card-img-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid #f0f0f0;
+}
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 左カード：画像が横幅に収まるよう contain 表示 */
+.news-card:first-child .card-img-wrapper img {
+  object-fit: contain;
+  background-color: #f5f5f5;
+}
+
+/* 右カード：画像を右寄せ */
+.news-card:last-child .card-img-wrapper img {
+  object-fit: contain;
+  object-position: right center;
+  background-color: #f5f5f5;
+}
+
+/* カードのテキストエリア */
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-date {
+  font-size: 0.8rem;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* グレーの「鹿児島市」タグ */
+.card-tag {
+  align-self: flex-start;
+  margin-top: auto;
+  background: #999;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+/* タブレット・スマホ対応 */
+@media (max-width: 850px) {
+  .news-container {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+  .news-left {
+    flex: auto;
+    width: 100%;
+  }
+  .btn-more {
+    max-width: 250px;
+  }
+  .news-right {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* ==========================================================================
+   スペシャリストセクション
+   ========================================================================== */
+
+/* 全体のセクション設定 */
+.specialist-section {
+  width: 100%;
+  max-width: 1072px;
+  margin: 60px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+/* タイトルとリード文 */
+.specialist-heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #212121;
+  margin-bottom: 10px;
+}
+.specialist-heading span {
+  display: block;
+  font-size: 0.85rem;
+  color: #a0a0a0;
+  font-style: italic;
+  margin-top: 5px;
+  letter-spacing: 0.05em;
+}
+.specialist-lead {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 50px;
+  white-space: nowrap;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* リスト全体の配置（4段並び） */
+.specialist-list {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+/* 個々のカード設定 */
+.specialist-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 職種ラベル（吹き出し風） */
+.job-label {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 0;
+  border-radius: 30px;
+  margin-bottom: 15px;
+}
+.job-label::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-width: 8px 6px 0 6px;
+}
+
+/* ラベルの色分け */
+.color-creator { background-color: #d96965; }
+.color-creator::after { border-color: #d96965 transparent transparent transparent; }
+
+.color-engineer { background-color: #3588c7; }
+.color-engineer::after { border-color: #3588c7 transparent transparent transparent; }
+
+.color-management-orange { background-color: #dc732a; }
+.color-management-orange::after { border-color: #dc732a transparent transparent transparent; }
+
+.color-management-yellow { background-color: #E8A540; }
+.color-management-yellow::after { border-color: #E8A540 transparent transparent transparent; }
+
+/* プロフィールボックス（写真＋名前） */
+.profile-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* 写真エリア */
+.profile-img {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  background-color: #e0e0e0;
+  overflow: hidden;
+}
+.profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 名前エリア（濃いグレーの背景） */
+.profile-info {
+  background-color: #333333;
+  color: #fff;
+  padding: 16px 10px;
+  text-align: center;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.company-name {
+  font-size: 0.75rem;
+  color: #ccc;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.member-name {
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+/* 下部：一覧ボタン */
+.btn-container {
+  text-align: center;
+  margin-top: 40px;
+}
+.btn-specialist-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 12px 32px;
+  border-radius: 30px;
+  border: 1px solid #333;
+  transition: background-color 0.2s;
+}
+.btn-specialist-more:hover {
+  background-color: #f5f5f5;
+}
+.btn-specialist-more span {
+  font-size: 0.7rem;
+  margin-left: 15px;
+  color: #666;
+}
+
+/* レスポンシブ設定 */
+@media (max-width: 768px) {
+  .specialist-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .specialist-lead {
+    text-align: left;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 480px) {
+  .specialist-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   施設案内セクション
+   ========================================================================== */
+
+/* 全体のセクション設定 */
+.facility-section {
+  width: 100%;
+  background-color: #f5f5f5;
+  padding: 80px 16px;
+  box-sizing: border-box;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+/* タイトル設定 */
+.facility-heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #212121;
+  margin-bottom: 50px;
+}
+.facility-heading span {
+  display: block;
+  font-size: 0.85rem;
+  color: #a0a0a0;
+  font-style: italic;
+  margin-top: 5px;
+  letter-spacing: 0.05em;
+}
+
+/* リスト（縦に並べる設定） */
+.facility-list {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 白ベースの横長カード */
+.facility-card {
+  background-color: #fff;
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+/* 左側：画像エリア */
+.facility-img {
+  flex: 0 0 350px;
+  background-color: #e0e0e0;
+}
+.facility-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 右側：情報エリア */
+.facility-info {
+  flex: 1;
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 施設名（見出しと太い下線） */
+.facility-title {
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: #212121;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #212121;
+}
+
+/* 説明文 */
+.facility-text {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 右下のボタンエリア */
+.facility-buttons {
+  margin-top: auto;
+  align-self: flex-end;
+  display: flex;
+  gap: 12px;
+}
+
+/* 共通ボタンの基本スタイル */
+.facility-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  height: 40px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  transition: opacity 0.2s;
+}
+.facility-buttons a:hover {
+  opacity: 0.85;
+}
+
+/* 黄色いボタン */
+.btn-yellow {
+  background-color: #f2d101;
+  color: #212121;
+  padding: 0 24px;
+  border: 1px solid #c9ad02;
+}
+
+/* 黒いボタン */
+.btn-black {
+  background-color: #333333;
+  color: #fff;
+  padding: 0 28px;
+}
+.btn-black span {
+  font-size: 0.65rem;
+  margin-left: 10px;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .facility-section {
+    padding: 50px 16px;
+  }
+  .facility-card {
+    flex-direction: column;
+  }
+  .facility-img {
+    flex: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .facility-info {
+    padding: 20px;
+  }
+  .facility-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+  }
+  .facility-buttons {
+    width: 100%;
+    margin-top: 25px;
+    align-self: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .facility-buttons a {
+    width: 100%;
+  }
+}
+
+/* -----------------------------------------
+   共通パーツ（もっと見るボタン）
+----------------------------------------- */
+.mm-more-btn {
+    display: inline-block;
+    padding: 12px 42px;
+    border: 1px solid #333333;
+    border-radius: 25px;
+    background-color: #ffffff;
+    color: #333333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.mm-more-btn:hover {
+    background-color: #333333;
+    color: #ffffff;
+}
+.mm-more-btn::after {
+    content: " ▶";
+    font-size: 9px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* -----------------------------------------
+   1. 施設紹介ギャラリーセクション
+----------------------------------------- */
+.gallery-section {
+    background-color: #f4f4f4;
+    padding: 60px 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+    overflow: hidden;
+}
+
+.gallery-track {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item {
+    flex-shrink: 0;
+    aspect-ratio: 16 / 9;
+    background-color: #d1d1d1;
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+}
+
+/* -----------------------------------------
+   2. インスタグラムセクション
+----------------------------------------- */
+.instagram-section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* 左側タイトルエリア */
+.instagram-title-area {
+    flex: 0 0 240px;
+}
+
+.instagram-title-ja {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+}
+
+.instagram-title-en {
+    font-size: 11px;
+    color: #999999;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 35px;
+}
+
+/* 右側グリッドエリア（縦長カード） */
+.instagram-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.instagram-card {
+    position: relative;
+    width: 100%;
+    padding-top: 135%;
+    background-color: #e5e5e5;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+}
+
+/* -----------------------------------------
+   レスポンシブ
+----------------------------------------- */
+@media (max-width: 960px) {
+    .instagram-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .instagram-title-area {
+        flex: none;
+        margin-bottom: 40px;
+    }
+    .gallery-container, .instagram-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .gallery-container, .instagram-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -----------------------------------------
+   3. アクセスセクション
+----------------------------------------- */
+.access-section {
+    padding: 60px 20px 40px 20px;
+    background-color: #ffffff;
+    width: 100%;
+    position: relative;
+    z-index: 20;
+}
+
+.access-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: #eef1f2;
+    border-radius: 40px;
+    padding: 60px;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+/* 左側：テキスト情報 */
+.access-info-area {
+    flex: 1.1;
+}
+
+.access-title-ja {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 2px;
+    letter-spacing: 0.05em;
+}
+
+.access-title-en {
+    font-size: 11px;
+    color: #999999;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 40px;
+}
+
+.access-address {
+    font-size: 15px;
+    color: #333333;
+    font-weight: 500;
+    margin-bottom: 25px;
+    letter-spacing: 0.03em;
+}
+
+/* 濃いグレーのバッジ風ボックス */
+.access-badge-box {
+    display: inline-block;
+    background-color: #35393c;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 12px 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    letter-spacing: 0.05em;
+}
+
+.access-notice {
+    font-size: 14px;
+    color: #333333;
+    line-height: 1.7;
+    letter-spacing: 0.05em;
+}
+
+/* 右側：Googleマップ */
+.access-map-area {
+    flex: 0 0 460px;
+    height: 320px;
+    border: 1px solid #bcbcbc;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.access-map-area iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* -----------------------------------------
+   アクセス用のレスポンシブ対応
+----------------------------------------- */
+@media (max-width: 960px) {
+    .access-container {
+        flex-direction: column;
+        padding: 40px 30px;
+        gap: 35px;
+        border-radius: 24px;
+    }
+    .access-info-area {
+        width: 100%;
+    }
+    .access-map-area {
+        flex: none;
+        width: 100%;
+        height: 300px;
+    }
+    .access-title-en {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 560px) {
+    .access-container {
+        padding: 30px 20px;
+    }
+    .access-title-ja {
+        font-size: 26px;
+    }
+    .access-address {
+        font-size: 14px;
+    }
+    .access-badge-box {
+        font-size: 13px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .access-map-area {
+        height: 240px;
+    }
+}
+
+/* -----------------------------------------
+   4. フッターセクション
+----------------------------------------- */
+.main-footer {
+    width: 100%;
+    background-color: transparent;
+    position: relative;
+    margin-top: calc(-120px - 3cm);
+    z-index: 5;
+}
+
+/* 街並みイラストエリア */
+.footer-skyline {
+    width: 100%;
+    background-color: #2b2e30;
+    line-height: 0;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.footer-skyline img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: -40px;
+}
+
+/* フッターメイン（濃いチャコールグレー） */
+.footer-content {
+    background-color: #2b2e30;
+    color: #ffffff;
+    padding: 20px 20px 25px 20px;
+    position: relative;
+    z-index: 2;
+    margin-top: -7.7cm;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 5px;
+}
+
+/* 左側：ロゴエリア */
+.footer-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+    margin-top: 5mm;
+}
+
+.footer-logo-main img {
+    height: 140px;
+    width: auto;
+    display: block;
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+.footer-logo-divider {
+    width: 1px;
+    height: 60px;
+    background-color: #666;
+}
+
+.footer-logo-kagoshima {
+    height: 88px;
+    width: auto;
+    display: block;
+    filter: grayscale(1) invert(1);
+    mix-blend-mode: screen;
+}
+
+/* 右側：情報とSNS */
+.footer-info-sns {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.footer-address {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #e0e0e0;
+    margin-top: 1cm;
+}
+
+.footer-link-text {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* SNSアイコン */
+.footer-sns-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.sns-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 18px;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+.sns-icon:hover { opacity: 0.8; }
+
+.sns-icon.fb { background-color: #1877F2; }
+.sns-icon.x  { background-color: #000000; }
+.sns-icon.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+
+/* -----------------------------------------
+   下部ボトムナビゲーション
+----------------------------------------- */
+.footer-bottom-nav {
+    max-width: 1100px;
+    margin: calc(15px - 5mm) auto 0 auto;
+}
+
+.footer-nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+}
+
+.footer-nav-list li a {
+    color: #b0b5b8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.footer-nav-list li a:hover {
+    color: #ffffff;
+}
+
+/* -----------------------------------------
+   フッターのレスポンシブ
+----------------------------------------- */
+@media (max-width: 890px) {
+    .footer-inner {
+        flex-direction: column;
+        gap: 35px;
+    }
+    .footer-info-sns {
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+    }
+    .footer-sns-links {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-nav-list {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* ==========================================================================
+   下層ページ用設定
+   ========================================================================== */
+.lower-main {
+    padding-top: 140px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.content-placeholder {
+    padding: 150px 0;
+    text-align: center;
+    color: #aaa;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   スマホ対応
+   ========================================================================== */
+@media (max-width: 992px) {
+    .header-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background-color: #fff;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.3s;
+        padding: 120px 30px;
+        margin: 0;
+    }
+
+    .header-nav.open {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .nav-link {
+        width: 100%;
+        display: block;
+    }
+}
